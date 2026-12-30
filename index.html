@@ -2,153 +2,223 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>مركز العاصمة الطبي — قسم التمريض</title>
   <meta name="description" content="خدمات تمريض بمركز العاصمة الطبي: محاليل، حقن، قياس ضغط وسكر، وغيار جروح. تواصل معنا بالتليفون أو الواتساب." />
   <meta property="og:title" content="مركز العاصمة الطبي — قسم التمريض" />
   <meta property="og:description" content="عروض رأس السنة على خدمات التمريض. اتصل أو ابعت واتساب." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://a7med12-9.github.io/asema-nursing/" />
+  <meta name="theme-color" content="#0a3a5c" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #eef4fb;
+      color-scheme: light;
+      --bg: #eaf4f4;
       --card: #ffffff;
-      --primary: #0b3b75;
-      --accent: #d92638;
-      --wa: #16a34a;
-      --call: #0284c7;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --ink: #0d2233;
+      --muted: #516675;
+      --line: #d5e6e7;
+      --navy: #0a3a5c;
+      --teal: #0e7c7b;
+      --red: #d62839;
+      --wa: #137a41;
     }
-    * { box-sizing: border-box; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #07161f;
+        --card: #0e222e;
+        --ink: #e9f4f5;
+        --muted: #9fb6c0;
+        --line: #1e3a47;
+        --teal: #4fc4bd;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, #dbeafe 0%, var(--bg) 45%, #f8fafc 100%);
-      margin: 0;
-      padding: 24px 14px;
-      color: var(--text);
+      font-family: Cairo, Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
     }
-    .container {
-      max-width: 440px;
-      margin: auto;
-      background: var(--card);
-      border-radius: 22px;
-      padding: 24px 20px;
-      box-shadow: 0 14px 36px rgba(11, 59, 117, 0.12);
-      border: 1px solid var(--border);
-    }
-    .badge {
-      display: inline-block;
-      background: #fee2e2;
-      color: var(--accent);
-      font-weight: bold;
-      font-size: 13px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .header { text-align: center; margin-bottom: 18px; }
-    h1 { margin: 0 0 6px; font-size: 22px; color: var(--primary); }
-    .subtitle { margin: 0; font-size: 14px; color: var(--muted); }
-    .address {
-      background: #f1f5f9;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      color: var(--text);
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .btn {
-      display: block;
-      text-decoration: none;
+    main { max-width: 480px; margin: auto; padding-bottom: 110px; }
+    a { text-decoration: none; color: inherit; }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+    header {
+      background: var(--navy);
       color: #fff;
-      padding: 14px 16px;
-      border-radius: 14px;
-      margin-bottom: 11px;
-      text-align: center;
-      font-weight: bold;
-      font-size: 15px;
-      transition: transform 0.12s ease, opacity 0.12s ease;
+      padding: 28px 22px 0;
+      border-radius: 0 0 32px 32px;
+      overflow: hidden;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-page { background: var(--primary); }
-    .btn-wa-group { background: var(--wa); }
-    .btn-call { background: var(--call); }
-    .btn-wa-direct { background: #15803d; }
-    .services {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .cross {
+      flex: none;
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      background: #fff;
+      display: grid; place-items: center;
     }
-    .services h2 { font-size: 15px; margin: 0 0 10px; color: var(--primary); }
-    .services ul {
-      margin: 0;
-      padding-right: 18px;
+    h1 { font-size: 23px; font-weight: 800; line-height: 1.4; }
+    .brand p { font-size: 14px; color: #bfe3e2; }
+    .offer {
+      margin-top: 22px;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .offer + p { color: #cfe0ea; font-size: 14px; }
+    /* The pulse line ties the header to nursing without needing images */
+    .pulse { display: block; width: calc(100% + 44px); margin: 6px -22px 0; height: 64px; }
+
+    section { padding: 24px 16px 0; }
+    h2 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+
+    .services { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .services li {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .services li:last-child { grid-column: 1 / -1; }
+    .services span { display: block; font-size: 24px; }
+
+    .list { background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .row:last-child { border-bottom: 0; }
+    .num { font-weight: 800; font-size: 16px; direction: ltr; }
+    .row small { display: block; color: var(--muted); font-size: 12px; }
+    .acts { display: flex; gap: 8px; }
+    .pill {
+      color: #fff;
+      border-radius: 999px;
+      padding: 7px 14px;
       font-size: 13px;
-      color: var(--muted);
-      line-height: 1.8;
+      font-weight: 600;
+      background: var(--navy);
     }
-    .footer {
+    .pill.wa { background: var(--wa); }
+
+    .link { display: block; padding: 15px; font-weight: 600; font-size: 14px; color: var(--teal); }
+    .link + .link { border-top: 1px solid var(--line); }
+    address {
+      font-style: normal;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 15px;
+      font-size: 14px;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 22px; }
+
+    .dock {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      max-width: 480px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: var(--card);
+      border-top: 1px solid var(--line);
+    }
+    .dock a {
       text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 16px;
+      color: #fff;
+      font-weight: 800;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--red);
     }
+    .dock a.wa { background: var(--wa); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="badge">عروض رأس السنة — خصومات تصل إلى +50%</div>
-      <h1>مركز العاصمة الطبي</h1>
-      <p class="subtitle">قسم التمريض — ابدأ السنة الجديدة براحة واطمئنان</p>
-    </div>
+  <main>
+    <header>
+      <div class="brand">
+        <div class="cross" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="#d62839"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+        </div>
+        <div>
+          <h1>مركز العاصمة الطبي</h1>
+          <p>قسم التمريض</p>
+        </div>
+      </div>
+      <div class="offer">عروض رأس السنة<br>خصومات تصل إلى +50%</div>
+      <p>ابدأ السنة الجديدة براحة واطمئنان</p>
+      <svg class="pulse" viewBox="0 0 480 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 36H150l14-10 14 10h22l12-30 18 52 14-34 10 12h40q14-18 28 0H480" fill="none" stroke="#ff5566" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </header>
 
-    <div class="address">
-      العنوان: 1 شارع شريف طة من شارع عز الدين عمر
-    </div>
-
-    <a class="btn btn-page" href="https://www.facebook.com/profile.php?id=61597209640726" target="_blank" rel="noopener">
-      زيارة الصفحة الرسمية على فيسبوك
-    </a>
-
-    <a class="btn btn-wa-group" href="https://chat.whatsapp.com/EofY9SyCSXv3nT7ACBTnQo?s=sw&p=a&iam=2" target="_blank" rel="noopener">
-      الانضمام إلى جروب الواتساب
-    </a>
-
-    <!-- أرقام الاتصال المباشر -->
-    <a class="btn btn-call" href="tel:+202237736642">
-      اتصال أرضي: 0237736642
-    </a>
-    <a class="btn btn-call" href="tel:+201032804246">
-      اتصال: 01032804246
-    </a>
-    <a class="btn btn-call" href="tel:+201501578287">
-      اتصال: 01501578287
-    </a>
-
-    <!-- واتساب مباشر على أرقام الموبايل -->
-    <a class="btn btn-wa-direct" href="https://wa.me/201032804246" target="_blank" rel="noopener">
-      واتساب مباشر: 01032804246
-    </a>
-    <a class="btn btn-wa-direct" href="https://wa.me/201501578287" target="_blank" rel="noopener">
-      واتساب مباشر: 01501578287
-    </a>
-
-    <div class="services">
-      <h2>خدمات التمريض المتاحة</h2>
-      <ul>
-        <li>تعليق المحاليل الطبية والمتابعة</li>
-        <li>إعطاء الحقن (عضل / وريد / تحت الجلد)</li>
-        <li>قياس الضغط والسكر ومتابعة العلامات الحيوية</li>
-        <li>غيار الجروح والعناية الطبية المنتظمة</li>
-        <li>متابعة الحالات بعد العمليات (حسب إرشادات الطبيب)</li>
+    <section>
+      <h2>خدمات التمريض</h2>
+      <ul class="services">
+        <li><span aria-hidden="true">💧</span>تعليق المحاليل الطبية والمتابعة</li>
+        <li><span aria-hidden="true">💉</span>إعطاء الحقن (عضل / وريد / تحت الجلد)</li>
+        <li><span aria-hidden="true">🩺</span>قياس الضغط والسكر ومتابعة العلامات الحيوية</li>
+        <li><span aria-hidden="true">🩹</span>غيار الجروح والعناية الطبية المنتظمة</li>
+        <li><span aria-hidden="true">🛏️</span>متابعة الحالات بعد العمليات (حسب إرشادات الطبيب)</li>
       </ul>
-    </div>
+    </section>
 
-    <div class="footer">كل عام وأنتم بخير</div>
-  </div>
+    <section>
+      <h2>كلّمنا</h2>
+      <div class="list">
+        <div class="row">
+          <div><div class="num">01032804246</div><small>موبايل</small></div>
+          <div class="acts">
+            <a class="pill" href="tel:+201032804246">اتصال</a>
+            <a class="pill wa" href="https://wa.me/201032804246" target="_blank" rel="noopener">واتساب</a>
+          </div>
+        </div>
+        <div class="row">
+          <div><div class="num">01501578287</div><small>موبايل</small></div>
+          <div class="acts">
+            <a class="pill" href="tel:+201501578287">اتصال</a>
+            <a class="pill wa" href="https://wa.me/201501578287" target="_blank" rel="noopener">واتساب</a>
+          </div>
+        </div>
+        <div class="row">
+          <div><div class="num">0237736642</div><small>أرضي</small></div>
+          <div class="acts"><a class="pill" href="tel:+20237736642">اتصال</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>تابعنا</h2>
+      <div class="list">
+        <a class="link" href="https://www.facebook.com/profile.php?id=61597209640726" target="_blank" rel="noopener">الصفحة الرسمية على فيسبوك</a>
+        <a class="link" href="https://chat.whatsapp.com/EofY9SyCSXv3nT7ACBTnQo?s=sw&p=a&iam=2" target="_blank" rel="noopener">انضم لجروب الواتساب</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>العنوان</h2>
+      <address>📍 1 شارع شريف طة من شارع عز الدين عمر</address>
+    </section>
+
+    <footer>كل عام وأنتم بخير</footer>
+  </main>
+
+  <nav class="dock" aria-label="تواصل سريع">
+    <a href="tel:+201032804246">📞 اتصل دلوقتي</a>
+    <a class="wa" href="https://wa.me/201032804246" target="_blank" rel="noopener">💬 ابعت واتساب</a>
+  </nav>
 </body>
 </html>
