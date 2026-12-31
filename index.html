@@ -11,6 +11,7 @@
   <meta property="og:url" content="https://a7med12-9.github.io/asema-nursing/" />
   <meta name="theme-color" content="#0a3a5c" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
@@ -111,8 +112,13 @@
     }
     .pill.wa { background: var(--wa); }
 
-    .link { display: block; padding: 15px; font-weight: 600; font-size: 14px; color: var(--teal); }
-    .link + .link { border-top: 1px solid var(--line); }
+    .social { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .social a { color: #fff; border-radius: 22px; padding: 18px 14px; transition: transform .15s; }
+    .social a:active { transform: scale(.97); }
+    .social i { display: block; font-size: 38px; margin-bottom: 14px; }
+    .social small { font-size: 14px; font-weight: 600; }
+    .social .fb { background: linear-gradient(145deg, #1877f2, #0b4fb3); }
+    .social .group { background: linear-gradient(145deg, #15924a, #0b5e32); }
     address {
       font-style: normal;
       background: var(--card);
@@ -183,14 +189,14 @@
           <div><div class="num">01032804246</div><small>موبايل</small></div>
           <div class="acts">
             <a class="pill" href="tel:+201032804246">اتصال</a>
-            <a class="pill wa" href="https://wa.me/201032804246" target="_blank" rel="noopener">واتساب</a>
+            <a class="pill wa" href="https://wa.me/201032804246" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> واتساب</a>
           </div>
         </div>
         <div class="row">
           <div><div class="num">01501578287</div><small>موبايل</small></div>
           <div class="acts">
             <a class="pill" href="tel:+201501578287">اتصال</a>
-            <a class="pill wa" href="https://wa.me/201501578287" target="_blank" rel="noopener">واتساب</a>
+            <a class="pill wa" href="https://wa.me/201501578287" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> واتساب</a>
           </div>
         </div>
         <div class="row">
@@ -202,9 +208,15 @@
 
     <section>
       <h2>تابعنا</h2>
-      <div class="list">
-        <a class="link" href="https://www.facebook.com/profile.php?id=61597209640726" target="_blank" rel="noopener">الصفحة الرسمية على فيسبوك</a>
-        <a class="link" href="https://chat.whatsapp.com/EofY9SyCSXv3nT7ACBTnQo?s=sw&p=a&iam=2" target="_blank" rel="noopener">انضم لجروب الواتساب</a>
+      <div class="social">
+        <a class="fb" aria-label="فيسبوك: الصفحة الرسمية" href="https://www.facebook.com/profile.php?id=61597209640726" target="_blank" rel="noopener">
+          <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+          <small>الصفحة الرسمية</small>
+        </a>
+        <a class="group" aria-label="واتساب: انضم للجروب" href="https://chat.whatsapp.com/EofY9SyCSXv3nT7ACBTnQo?s=sw&p=a&iam=2" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          <small>انضم للجروب</small>
+        </a>
       </div>
     </section>
 
@@ -218,7 +230,7 @@
 
   <nav class="dock" aria-label="تواصل سريع">
     <a href="tel:+201032804246">📞 اتصل دلوقتي</a>
-    <a class="wa" href="https://wa.me/201032804246" target="_blank" rel="noopener">💬 ابعت واتساب</a>
+    <a class="wa" href="https://wa.me/201032804246" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ابعت واتساب</a>
   </nav>
 </body>
 </html>
