@@ -184,7 +184,7 @@
       animation: fall linear infinite;
     }
     @keyframes fall {
-      15%, 80% { opacity: .4; }
+      15%, 80% { opacity: var(--o); }
       100% { transform: translate(30px, 320px) rotate(360deg); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
@@ -279,8 +279,8 @@
   <div class="snow" aria-hidden="true"></div>
   <script>
     const snow = document.querySelector('.snow');
-    // One flake for every 18px of page keeps the density even on any screen
-    const count = Math.ceil(document.body.scrollHeight / 18);
+    // One flake for every 24px of page keeps the density even on any screen
+    const count = Math.ceil(document.body.scrollHeight / 24);
     for (let i = 0; i < count; i++) {
       const flake = document.createElement('span');
       const duration = 5 + Math.random() * 6;
@@ -291,6 +291,8 @@
       flake.style.fontSize = 8 + Math.random() * 14 + 'px';
       flake.style.animationDuration = duration + 's';
       flake.style.animationDelay = -Math.random() * duration + 's';
+      // Each flake gets its own transparency, from faint to medium
+      flake.style.setProperty('--o', (0.2 + Math.random() * 0.45).toFixed(2));
       snow.appendChild(flake);
     }
   </script>
