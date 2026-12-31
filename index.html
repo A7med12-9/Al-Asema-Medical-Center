@@ -296,5 +296,113 @@
       snow.appendChild(flake);
     }
   </script>
+<!-- زينة الكريسماس: الزق الكود ده كله قبل </body> مباشرة -->
+<style>
+  .xmas { position: absolute; pointer-events: none; }
+  .xmas-light { width: 5px; height: 9px; border-radius: 50%; background: #fffbe8;
+    box-shadow: 0 0 4px 2px var(--c), 0 0 16px 7px var(--c); animation: glow 1.8s ease-in-out infinite alternate; }
+  @keyframes glow { to { opacity: .35; } }
+  .xmas-ball { top: 0; transform-origin: top; animation: swing 3.4s ease-in-out infinite alternate;
+    filter: drop-shadow(4px 7px 5px rgba(0,0,0,.45)); }
+  @keyframes swing { from { rotate: 3deg; } to { rotate: -3deg; } }
+  footer { position: relative; font-size: 17px; color: #ffe3a3; text-shadow: 0 0 10px rgba(255,182,50,.8); }
+  .offer { color: #ffe3a3; text-shadow: 0 2px 0 rgba(0,0,0,.25), 0 0 18px rgba(255,182,50,.55); }
+  @media (prefers-reduced-motion: reduce) { .xmas-light, .xmas-ball { animation: none; } }
+</style>
+<script>
+(() => {
+  const header = document.querySelector('header');
+  const footer = document.querySelector('footer');
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+
+  // Drawn at device resolution so thin needles stay sharp on phones
+  function canvas(parent, w, h, css) {
+    const c = document.createElement('canvas');
+    const r = window.devicePixelRatio || 1;
+    c.width = w * r; c.height = h * r;
+    c.className = 'xmas';
+    c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = `width:${w}px;height:${h}px;${css}`;
+    parent.appendChild(c);
+    const g = c.getContext('2d');
+    g.scale(r, r);
+    g.lineCap = 'round';
+    return g;
+  }
+  function line(g, x1, y1, x2, y2, color, width) {
+    g.strokeStyle = color; g.lineWidth = width;
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+  }
+  // One fir sprig: a woody stem with needles fanning out on both sides
+  function sprig(g, x, y, angle, len) {
+    const ex = x + Math.cos(angle) * len, ey = y + Math.sin(angle) * len;
+    line(g, x, y, ex, ey, '#4a3220', 1.6);
+    for (let t = 0; t < 1; t += .045) {
+      [-1, 1].forEach(side => {
+        const px = x + (ex - x) * t, py = y + (ey - y) * t;
+        const a = angle + side * rand(.5, 1.1), n = rand(6, 12) * (1 - t * .4);
+        line(g, px, py, px + Math.cos(a) * n, py + Math.sin(a) * n,
+          pick(['#0b3b1f', '#14532d', '#1f6b3a', '#2e7d4f', '#5a9a6a']), rand(.7, 1.4));
+      });
+    }
+  }
+  function sphere(g, x, y, r, light, mid, dark) {
+    const f = g.createRadialGradient(x - r * .35, y - r * .4, r * .05, x, y, r);
+    f.addColorStop(0, light); f.addColorStop(.35, mid); f.addColorStop(1, dark);
+    g.fillStyle = f;
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    // Window reflection plus bounced light on the lower rim sell the glass look
+    g.fillStyle = 'rgba(255,255,255,.75)';
+    g.beginPath(); g.ellipse(x - r * .4, y - r * .42, r * .2, r * .12, -.7, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = r * .09;
+    g.beginPath(); g.arc(x, y, r * .82, .35, 1.7); g.stroke();
+  }
+  const RED = ['#ffb3b3', '#c4101f', '#3d0208'];
+  const GOLD = ['#fff6c9', '#d9a21b', '#4f3300'];
+  const COLORS = ['#ffb632', '#ffd36b', '#ffa51f', '#ffe29a'];
+  function light(parent, x, y, i) {
+    const s = document.createElement('span');
+    s.className = 'xmas xmas-light';
+    s.style.cssText = `left:${x}px;top:${y}px;animation-delay:${(i % 5) * .35}s`;
+    s.style.setProperty('--c', COLORS[i % 4]);
+    parent.appendChild(s);
+  }
+
+  const width = header.clientWidth;
+  const garland = canvas(header, width, 52, 'top:0;left:0');
+  const sag = x => 6 + 12 * Math.abs(Math.sin(x / 90 * Math.PI));
+  for (let x = -10; x < width + 10; x += 6) {
+    sprig(garland, x, sag(x), rand(-.5, .9), rand(14, 24));
+    sprig(garland, x, sag(x), rand(2.2, 3.6), rand(14, 24));
+  }
+  for (let x = 2; x < width; x += 6) sphere(garland, x, sag(x + 45) + 8, 2.2, ...GOLD);
+  for (let x = 45, i = 0; x < width - 20; x += 90, i++) sphere(garland, x, sag(x) + 14, 8, ...(i % 2 ? GOLD : RED));
+  for (let x = 18, i = 0; x < width - 10; x += 32, i++) light(header, x, sag(x) + rand(4, 12), i);
+
+  [[6, 40, RED], [46, 66, GOLD]].forEach(([left, len, tone]) => {
+    const g = canvas(header, 38, len + 44, `left:${left}px`);
+    g.canvas.classList.add('xmas-ball');
+    line(g, 19, 0, 19, len, '#e8d28a', 1);
+    g.fillStyle = '#c9a94f'; g.fillRect(14, len, 10, 8);
+    for (let x = 15; x < 24; x += 2) line(g, x, len + 1, x, len + 7, '#7d6222', .7);
+    sphere(g, 19, len + 24, 17, ...tone);
+  });
+
+  [8, footer.clientWidth - 98].forEach(left => {
+    const g = canvas(footer, 90, 118, `left:${left}px;bottom:4px`);
+    g.fillStyle = '#5a361c'; g.fillRect(40, 96, 10, 18);
+    for (let y = 100; y > 14; y -= 6) {
+      const half = (y - 6) * .42;
+      for (let x = -half; x <= half; x += 7) sprig(g, 45, y - 8, Math.atan2(rand(4, 14), x), Math.hypot(x, 9));
+    }
+    [[40, 34, RED], [52, 52, GOLD], [30, 62, GOLD], [58, 76, RED], [38, 82, RED], [22, 90, GOLD], [66, 94, GOLD]]
+      .forEach(([x, y, tone]) => sphere(g, x, y, 4.5, ...tone));
+    sphere(g, 45, 12, 6, ...GOLD);
+    [[45, 24], [33, 48], [57, 66], [28, 78], [49, 92]].forEach(([x, y], i) => light(footer,
+      left + x, footer.clientHeight - 122 + y, i));
+  });
+})();
+</script>
 </body>
 </html>
