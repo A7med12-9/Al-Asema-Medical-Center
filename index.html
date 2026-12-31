@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>مركز العاصمة الطبي</title>
+  <title>مركز العاصمة الطبي — للعيادات التخصصية</title>
   <meta name="description" content="خدمات تمريض بمركز العاصمة الطبي: محاليل، حقن، قياس ضغط وسكر، وغيار جروح. تواصل معنا بالتليفون أو الواتساب." />
-  <meta property="og:title" content="مركز العاصمة الطبي — قسم التمريض" />
+  <meta property="og:title" content="مركز العاصمة الطبي — للعيادات التخصصية" />
   <meta property="og:description" content="عروض رأس السنة على خدمات التمريض. اتصل أو ابعت واتساب." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://a7med12-9.github.io/asema-nursing/" />
@@ -25,17 +25,6 @@
       --teal: #0e7c7b;
       --red: #d62839;
       --wa: #137a41;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        color-scheme: dark;
-        --bg: #07161f;
-        --card: #0e222e;
-        --ink: #e9f4f5;
-        --muted: #9fb6c0;
-        --line: #1e3a47;
-        --teal: #4fc4bd;
-      }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -152,6 +141,37 @@
       background: var(--red);
     }
     .dock a.wa { background: var(--wa); }
+
+    /* Flyer-style background: soft white centre with navy and teal waves */
+    body {
+      background:
+        radial-gradient(circle at 0 45%, rgba(21,154,160,.14), transparent 45%),
+        radial-gradient(circle at 100% 70%, rgba(10,58,92,.10), transparent 45%),
+        #f4fafb;
+    }
+    main { padding-bottom: 76px; }
+    header {
+      position: relative;
+      background: linear-gradient(120deg, #06284a 0%, #0a4c74 55%, #0f8a92 100%);
+      border-radius: 0 0 50% 50% / 0 0 46px 46px;
+      border-bottom: 7px solid #159aa0;
+      box-shadow: 0 7px 0 #fff, 0 13px 0 #0a4c74;
+      margin-bottom: 14px;
+    }
+    h2 { color: var(--navy); border-bottom: 3px solid #f6b31b; display: inline-block; }
+    footer {
+      margin-top: 24px;
+      padding: 56px 16px 50px;
+      color: #fff;
+      font-weight: 600;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 140' preserveAspectRatio='none'%3E%3Cpath d='M0 30C120 0 250 70 480 14V140H0Z' fill='%23159aa0'/%3E%3Cpath d='M0 46C130 18 270 82 480 30V140H0Z' fill='%23fff'/%3E%3Cpath d='M0 54C130 28 270 90 480 40V140H0Z' fill='%2306284a'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    }
+
+    /* Repeating waves fill the whole page, not only the header and footer */
+    body {
+      background: #eef8f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='360' viewBox='0 0 420 360'%3E%3Cpath d='M0 40C105 -5 210 120 420 40V110C250 185 105 60 0 110Z' fill='%23159aa0' fill-opacity='.18'/%3E%3Cpath d='M0 75C105 30 210 155 420 75' fill='none' stroke='%23159aa0' stroke-opacity='.45' stroke-width='3'/%3E%3Cpath d='M0 220C130 290 260 150 420 220V290C260 220 130 360 0 290Z' fill='%230a4c74' fill-opacity='.14'/%3E%3Cpath d='M0 255C130 325 260 185 420 255' fill='none' stroke='%230a4c74' stroke-opacity='.3' stroke-width='3'/%3E%3C/svg%3E") repeat-y top center / 100% auto;
+      background-repeat: repeat;
+    }
   </style>
 </head>
 <body>
@@ -200,8 +220,8 @@
           </div>
         </div>
         <div class="row">
-          <div><div class="num">0237736642</div><small>أرضي</small></div>
-          <div class="acts"><a class="pill" href="tel:+20237736642">اتصال</a></div>
+          <div><div class="num">02237736642</div><small>أرضي</small></div>
+          <div class="acts"><a class="pill" href="tel:+202237736642">اتصال</a></div>
         </div>
       </div>
     </section>
